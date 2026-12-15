@@ -39,13 +39,12 @@
       gap: 120px;
     }
 
-    /* One entry = one joined panel: photo flush against its card */
+    /* One entry = photo with its card attached to the side */
     .entry {
       display: flex;
       align-items: stretch;
       gap: 0;
       width: 100%;
-      background: #fafafa;
       border: 1px solid #e6e6e6;
     }
 
@@ -61,26 +60,28 @@
       height: auto;
     }
 
-    figcaption {
-      padding: 16px 24px;
-      font-size: 14px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #444;
-    }
-
     .card {
       flex: 1;
       min-width: 0;
-      padding: 40px 36px;
+      padding: 36px;
+      background: #fafafa;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1a1a1a;
     }
 
     .card time {
       display: block;
-      margin-bottom: 16px;
+      margin-bottom: 24px;
       font-size: 12px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -122,9 +123,9 @@
     <article class="entry">
       <figure>
         <img src="IMG_0918.JPG" alt="Person in purple light holding up magnetic tiles" loading="lazy">
-        <figcaption>Violet Light</figcaption>
       </figure>
       <div class="card">
+        <h2>Violet Light</h2>
         <time datetime="2026-10">October 2026</time>
         <p>Your entry goes here. Write about the moment: who was there, what was happening, and why this one stuck with you.</p>
         <p>Add as many paragraphs as you like.</p>
