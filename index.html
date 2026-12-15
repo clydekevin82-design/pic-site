@@ -54,6 +54,9 @@
       min-width: 0;
     }
 
+    /* Tall photos get a narrower column so the entry doesn't get huge */
+    .entry.portrait figure { flex: 0.9; }
+
     .entry img {
       display: block;
       width: 100%;
@@ -119,7 +122,64 @@
 
   <main class="journal">
 
-    <!-- ENTRY: copy this whole <article> block to add another -->
+    <!-- ENTRY: copy a whole <article> block to add another.
+         Add class="entry portrait" for tall (vertical) photos. -->
+
+    <article class="entry">
+      <figure>
+        <img src="IMG_0457.JPG" alt="White desert flowers and feathery pink plumes against a blue sky" loading="lazy">
+      </figure>
+      <div class="card">
+        <h2>Desert Bloom</h2>
+        <time datetime="2026-09">September 2026</time>
+        <p>Your entry goes here. Write about the moment: who was there, what was happening, and why this one stuck with you.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <figure>
+        <img src="IMG_0480.JPG" alt="View of a desert hillside through a gap between two dark red rocks" loading="lazy">
+      </figure>
+      <div class="card">
+        <h2>Through the Rock</h2>
+        <time datetime="2026-09">September 2026</time>
+        <p>Your entry goes here. Write about the moment: who was there, what was happening, and why this one stuck with you.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <figure>
+        <img src="IMG_0607.JPG" alt="Dark red flowering bush in front of a house at night" loading="lazy">
+      </figure>
+      <div class="card">
+        <h2>Dusk Blooms</h2>
+        <time datetime="2026-09">September 2026</time>
+        <p>Your entry goes here. Write about the moment: who was there, what was happening, and why this one stuck with you.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <figure>
+        <img src="IMG_0631.JPG" alt="A full moon alone in a black sky" loading="lazy">
+      </figure>
+      <div class="card">
+        <h2>Full Moon</h2>
+        <time datetime="2026-09">September 2026</time>
+        <p>Your entry goes here. Write about the moment: who was there, what was happening, and why this one stuck with you.</p>
+      </div>
+    </article>
+
+    <article class="entry portrait">
+      <figure>
+        <img src="IMG_0892.JPG" alt="A group of friends in a tight huddle at a night event" loading="lazy">
+      </figure>
+      <div class="card">
+        <h2>Huddle</h2>
+        <time datetime="2026-10">October 2026</time>
+        <p>Your entry goes here. Write about the moment: who was there, what was happening, and why this one stuck with you.</p>
+      </div>
+    </article>
+
     <article class="entry">
       <figure>
         <img src="IMG_0918.JPG" alt="Person in purple light holding up magnetic tiles" loading="lazy">
@@ -128,7 +188,6 @@
         <h2>Violet Light</h2>
         <time datetime="2026-10">October 2026</time>
         <p>Your entry goes here. Write about the moment: who was there, what was happening, and why this one stuck with you.</p>
-        <p>Add as many paragraphs as you like.</p>
       </div>
     </article>
 
