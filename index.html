@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pic Site</title>
+  <title>Journal</title>
   <style>
     * { box-sizing: border-box; }
 
@@ -15,23 +15,45 @@
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
-    .gallery {
-      max-width: 1000px;
+    header {
+      text-align: center;
+      padding: 72px 24px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+    }
+
+    .journal {
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 96px 24px;
+      padding: 72px 24px 120px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 96px;
+      gap: 120px;
     }
 
-    figure {
-      margin: 0;
+    /* One journal entry = photo (with title) + card */
+    .entry {
+      display: flex;
+      align-items: center;
+      gap: 48px;
       width: 100%;
-      max-width: 620px;
     }
 
-    figure img {
+    .entry figure {
+      flex: 1.4;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .entry img {
       display: block;
       width: 100%;
       height: auto;
@@ -45,22 +67,72 @@
       color: #444;
     }
 
-    /* Light offset + different position for each image */
-    figure:nth-child(3n+1) { transform: translateX(32px); }
-    figure:nth-child(3n+2) { transform: translateX(-40px); max-width: 520px; }
-    figure:nth-child(3n+3) { transform: translateX(16px); max-width: 700px; }
+    .card {
+      flex: 1;
+      min-width: 0;
+      padding: 32px;
+      background: #fafafa;
+      border: 1px solid #e6e6e6;
+    }
 
-    @media (max-width: 600px) {
-      figure:nth-child(n) { transform: none; }
+    .card time {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #2a2a2a;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Different position + light offset for each entry; sides alternate */
+    .entry:nth-child(3n+1)             { transform: translateX(24px); }
+    .entry:nth-child(3n+2)             { flex-direction: row-reverse; transform: translateX(-32px); }
+    .entry:nth-child(3n+3)             { transform: translateX(12px); }
+    .entry:nth-child(3n+2) .card       { margin-top: 48px; }
+    .entry:nth-child(3n+1) .card       { margin-top: -32px; }
+    .entry:nth-child(3n+3) .card       { margin-top: 24px; }
+
+    @media (max-width: 760px) {
+      .entry,
+      .entry:nth-child(n) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        transform: none;
+      }
+      .entry .card { margin-top: 0 !important; }
     }
   </style>
 </head>
 <body>
-  <main class="gallery">
-    <figure>
-      <img src="pic1.jpg" alt="Person in purple light holding up magnetic tiles">
-      <figcaption>Violet Light</figcaption>
-    </figure>
+  <header>
+    <h1>Journal</h1>
+  </header>
+
+  <main class="journal">
+
+    <!-- ENTRY: copy this whole <article> block to add another -->
+    <article class="entry">
+      <figure>
+        <img src="IMG_0918.JPG" alt="Person in purple light holding up magnetic tiles" loading="lazy">
+        <figcaption>Violet Light</figcaption>
+      </figure>
+      <div class="card">
+        <time datetime="2026-10">October 2026</time>
+        <p>Your entry goes here. Write about the moment: who was there, what was happening, and why this one stuck with you.</p>
+        <p>Add as many paragraphs as you like.</p>
+      </div>
+    </article>
+
   </main>
 </body>
 </html>
