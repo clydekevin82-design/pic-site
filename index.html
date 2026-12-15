@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pic Site</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #1a1a1a;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .gallery {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 96px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 96px;
+    }
+
+    figure {
+      margin: 0;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 16px;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #444;
+    }
+
+    /* Light offset + different position for each image */
+    figure:nth-child(3n+1) { transform: translateX(32px); }
+    figure:nth-child(3n+2) { transform: translateX(-40px); max-width: 520px; }
+    figure:nth-child(3n+3) { transform: translateX(16px); max-width: 700px; }
+
+    @media (max-width: 600px) {
+      figure:nth-child(n) { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="gallery">
+    <figure>
+      <img src="pic1.jpg" alt="Person in purple light holding up magnetic tiles">
+      <figcaption>Violet Light</figcaption>
+    </figure>
+  </main>
+</body>
+</html>
