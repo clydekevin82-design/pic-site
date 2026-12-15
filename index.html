@@ -39,16 +39,18 @@
       gap: 120px;
     }
 
-    /* One journal entry = photo (with title) + card */
+    /* One entry = one joined panel: photo flush against its card */
     .entry {
       display: flex;
-      align-items: center;
-      gap: 48px;
+      align-items: stretch;
+      gap: 0;
       width: 100%;
+      background: #fafafa;
+      border: 1px solid #e6e6e6;
     }
 
     .entry figure {
-      flex: 1.4;
+      flex: 1.5;
       margin: 0;
       min-width: 0;
     }
@@ -60,7 +62,7 @@
     }
 
     figcaption {
-      margin-top: 16px;
+      padding: 16px 24px;
       font-size: 14px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -70,9 +72,10 @@
     .card {
       flex: 1;
       min-width: 0;
-      padding: 32px;
-      background: #fafafa;
-      border: 1px solid #e6e6e6;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .card time {
@@ -94,22 +97,17 @@
     .card p:last-child { margin-bottom: 0; }
 
     /* Different position + light offset for each entry; sides alternate */
-    .entry:nth-child(3n+1)             { transform: translateX(24px); }
-    .entry:nth-child(3n+2)             { flex-direction: row-reverse; transform: translateX(-32px); }
-    .entry:nth-child(3n+3)             { transform: translateX(12px); }
-    .entry:nth-child(3n+2) .card       { margin-top: 48px; }
-    .entry:nth-child(3n+1) .card       { margin-top: -32px; }
-    .entry:nth-child(3n+3) .card       { margin-top: 24px; }
+    .entry:nth-child(3n+1) { transform: translateX(24px); }
+    .entry:nth-child(3n+2) { flex-direction: row-reverse; transform: translateX(-32px); }
+    .entry:nth-child(3n+3) { transform: translateX(12px); }
 
     @media (max-width: 760px) {
       .entry,
       .entry:nth-child(n) {
         flex-direction: column;
-        align-items: stretch;
-        gap: 24px;
         transform: none;
       }
-      .entry .card { margin-top: 0 !important; }
+      .card { padding: 24px; }
     }
   </style>
 </head>
