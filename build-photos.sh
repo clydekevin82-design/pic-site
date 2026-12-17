@@ -67,7 +67,7 @@ for f in IMG_*.JPG; do
 done
 
 # --- 3. share the mark + favicon with the homepage repo, if it's next door ---
-HOMEDOCS="../materials-2025/docs"
+HOMEDOCS="../materials-2025"
 if [ -d "$HOMEDOCS" ]; then
   cp signature.png favicon.png "$HOMEDOCS/"
   echo "copied signature.png and favicon.png to the homepage"
