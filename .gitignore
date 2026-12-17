@@ -1,2 +1,5 @@
 # Unsigned originals stay on your computer only; the site uses signed/ and thumbs/
 IMG_*.JPG
+
+# Source artwork for the marks (the site uses the signature.png / favicon.png built from them)
+Signature*.svg
