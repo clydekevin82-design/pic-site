@@ -149,12 +149,8 @@
 
     .card p:last-child { margin-bottom: 0; }
 
-    /* Photo-album rhythm: each entry gets its own width and spot on the page, and
-       the photo and card swap sides. The pattern repeats every three entries. */
-    .entry:nth-child(3n+1) { width: 92%; align-self: flex-start; }
-    .entry:nth-child(3n+2) { width: 84%; align-self: flex-end; flex-direction: row-reverse; }
-    .entry:nth-child(3n+3) { width: 88%; align-self: flex-start; margin-left: 6%; }
-    .entry.portrait { width: 56%; }
+    /* Every entry has the same width and edges; the photo just swaps sides each time */
+    .entry:nth-child(even) { flex-direction: row-reverse; }
 
     /* Entries whose text is taller than their photo get stacked: photo on top, card
        attached below. The script at the bottom of the page decides which ones. */
