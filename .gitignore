@@ -1,5 +1,9 @@
-# Unsigned originals stay on your computer only; the site uses signed/ and thumbs/
-IMG_*.JPG
+# Unsigned originals stay on your computer only (top folder only);
+# the site uses the copies in signed/ and thumbs/
+/*.jpg
+/*.JPG
+/*.jpeg
+/*.JPEG
 
 # Source artwork for the marks (the site uses the signature.png / favicon.png built from them)
-Signature*.svg
+/Signature*.svg

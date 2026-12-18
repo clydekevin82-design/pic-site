@@ -7,7 +7,7 @@
 #   signature.png   white-on-transparent version of your signature for the pages
 #   favicon.png     browser tab icon
 #
-# Your original IMG_*.JPG files and your SVGs are never modified.
+# Your original photos (any .jpg / .jpeg in this folder) and your SVGs are never modified.
 set -e
 cd "$(dirname "$0")"
 
@@ -48,8 +48,8 @@ echo "made favicon.png"
 
 # --- 2. burn the mark onto every photo, then make thumbnails ---
 mkdir -p signed thumbs
-for f in IMG_*.JPG; do
-  [ -e "$f" ] || continue
+shopt -s nullglob nocaseglob   # any .jpg / .jpeg / .JPG in this folder, whatever it's named
+for f in *.jpg *.jpeg; do
 
   read -r w h <<< "$(convert "$f" -auto-orient -format '%w %h' info:)"
   if [ "$w" -lt "$h" ]; then short=$w; else short=$h; fi
