@@ -37,16 +37,14 @@
 
     header {
       position: relative;
-      max-width: 1240px;
-      margin: 0 auto;
-      text-align: left;
-      padding: 96px 40px 0;
+      text-align: center;
+      padding: 88px 24px 0;
     }
 
     .home-link {
       position: absolute;
-      top: 32px;
-      left: 40px;
+      top: 28px;
+      left: 32px;
       font-size: 13px;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -79,13 +77,13 @@
     }
 
     .journal {
-      max-width: 1240px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 88px 40px 140px;
+      padding: 72px 24px 120px;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      gap: 150px;
+      align-items: center;
+      gap: 120px;
     }
 
     /* One entry = photo with its card attached to the side */
@@ -149,8 +147,10 @@
 
     .card p:last-child { margin-bottom: 0; }
 
-    /* Every entry has the same width and edges; the photo just swaps sides each time */
-    .entry:nth-child(even) { flex-direction: row-reverse; }
+    /* Different position + light offset for each entry; sides alternate */
+    .entry:nth-child(3n+1) { transform: translateX(24px); }
+    .entry:nth-child(3n+2) { flex-direction: row-reverse; transform: translateX(-32px); }
+    .entry:nth-child(3n+3) { transform: translateX(12px); }
 
     /* Entries whose text is taller than their photo get stacked: photo on top, card
        attached below. The script at the bottom of the page decides which ones. */
@@ -192,7 +192,7 @@
       display: block;
       width: 200px;
       height: auto;
-      margin: 0 0 18px;
+      margin: 0 auto 18px;
       opacity: 0.9;
     }
 
@@ -200,7 +200,7 @@
       display: block;
       width: 90px;
       height: auto;
-      margin: 0 0 14px;
+      margin: 0 auto 14px;
       opacity: 0.7;
     }
 
@@ -209,12 +209,11 @@
     a.photo:focus-visible { outline: 2px solid var(--muted); outline-offset: -2px; }
 
     footer {
-      width: calc(100% - 80px);
-      max-width: 1160px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 32px 0 64px;
+      padding: 32px 24px 64px;
       border-top: 1px solid var(--line);
-      text-align: left;
+      text-align: center;
       font-size: 13px;
       line-height: 1.7;
       color: var(--muted);
@@ -267,9 +266,6 @@
 
     @media (max-width: 760px) {
       .home-link { top: 20px; left: 20px; }
-      header { padding: 80px 24px 0; }
-      .journal { padding: 56px 24px 96px; gap: 72px; }
-      footer { width: calc(100% - 48px); }
     }
 
     @media (max-width: 760px) {
@@ -277,9 +273,6 @@
       .entry:nth-child(n) {
         flex-direction: column;
         transform: none;
-        width: 100%;
-        align-self: stretch;
-        margin-left: 0;
       }
       .card { padding: 24px; }
     }
