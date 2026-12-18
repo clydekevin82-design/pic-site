@@ -152,6 +152,42 @@
     .entry:nth-child(3n+2) { flex-direction: row-reverse; transform: translateX(-32px); }
     .entry:nth-child(3n+3) { transform: translateX(12px); }
 
+    /* Entries whose text is taller than their photo get stacked: photo on top, card
+       attached below. The script at the bottom of the page decides which ones. */
+    .entry.stacked,
+    .entry.stacked:nth-child(n) {
+      flex-direction: column;
+      transform: none;
+    }
+
+    .entry.stacked figure {
+      flex: none;
+      background: #0a0a0b;
+    }
+
+    .entry.stacked .card { padding: 44px 36px 52px; }
+
+    .entry.stacked .card h2,
+    .entry.stacked .card time,
+    .entry.stacked .card p {
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .entry.stacked .card p {
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    /* Tall photos that end up stacked stay a sensible size */
+    .entry.portrait.stacked figure img {
+      width: auto;
+      max-width: 100%;
+      max-height: 85vh;
+      margin: 0 auto;
+    }
+
     .sig-mark {
       display: block;
       width: 200px;
@@ -426,6 +462,30 @@
         if (e.key === 'Escape') closeBox();
         else if (e.key === 'ArrowLeft') show(current - 1);
         else if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
+
+  <script>
+    // If an entry's text is taller than its photo, stack it (photo on top, card below)
+    (function () {
+      var entries = [].slice.call(document.querySelectorAll('.entry'));
+      var timer;
+
+      function layout() {
+        entries.forEach(function (e) { e.classList.remove('stacked'); });
+        if (window.innerWidth <= 760) return;   // phones already stack
+        entries.forEach(function (e) {
+          var img = e.querySelector('figure img');
+          if (img && e.offsetHeight > img.offsetHeight + 6) e.classList.add('stacked');
+        });
+      }
+
+      layout();
+      window.addEventListener('load', layout);
+      window.addEventListener('resize', function () {
+        clearTimeout(timer);
+        timer = setTimeout(layout, 120);
       });
     })();
   </script>
