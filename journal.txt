@@ -1,0 +1,64 @@
+# Journal entries, shown on the page in this order (top = first).
+#
+# Drop a new photo in this folder and run build-photos.sh: a stub entry is added
+# at the bottom of this file and appears on the page. Then fill it in here.
+#
+# Format:
+#   == filename.jpg
+#   title: Shown at the top of the card
+#   date: 2026-10          (or 2026-10-27)
+#   alt: Short description of the photo for screen readers (optional)
+#
+#   The entry text. A blank line starts a new paragraph.
+#   You can use HTML here, like <a href="...">a link</a>.
+#
+# To reorder entries, cut and paste a whole block. To hide one, delete its block
+# (the photo itself stays in the folder).
+
+== IMG_0457.JPG
+title: Desert Bloom
+date: 2026-09
+alt: White desert flowers and feathery pink plumes against a blue sky
+
+This is from when I visited Red Rock Canyon in Vegas, I honestly couldn't stop taking pictures there, the natural beauty of the place is unrivaled. These flowers caught my eye because they look so sweet, and the soft, pink, silky smooth plumes of the dropped flowers look like silk thread to me.
+
+== IMG_0480.JPG
+title: Through the Rock
+date: 2026-09
+alt: View of a desert hillside through a gap between two dark red rocks
+
+This is another picture from when I went to Red Rock Canyon. I think the natural Red Rock and little caves to go through that keep cool naturally through the desert heat are amazing.
+
+== IMG_0607.JPG
+title: Dusk Blooms
+date: 2026-09
+alt: Dark red flowering bush in front of a house at night
+
+This is from the same day I did night photography for the first time, I saw that the trees near me were bloomed fully so I turned my ISO Value up and snapped a picture. This picture is one of my favorites because it reminds me of photos captured on film, and it looks romantic—like an album cover almost.
+
+== IMG_0631.JPG
+title: Full Moon
+date: 2026-09
+alt: A full moon alone in a black sky
+
+This is when I tried night photography for the first time, it somehow incidentally coincided with a full moon and inspired my <span style="color: #b48cff;">Stargazing Calendar</span>.
+
+== IMG_0892.JPG
+title: Huddle
+date: 2026-10
+alt: A group of friends in a tight huddle at a night event
+
+This is from when I visited a local Fair with some friends. They had all gotten down on top of each other to rest, and I thought it looked cool so I told them to hold the pose and it turned out very nice, definitely a favorite!
+
+== IMG_0918.JPG
+title: Violet Light
+date: 2026-10
+alt: Person in purple light holding up magnetic tiles
+
+This is from when I was testing out physical filters made out of household object. For this I used some colored magnet tiles lying around and snapped a quick shot of my sister, I think it turned out very cool, it reminds me of Area 15.
+
+== capture000974.jpg
+title: Untitled
+date: 2026-12
+alt:
+

@@ -4,6 +4,7 @@
 #   signed/         full-size copies of your originals with your mark burned
 #                   into the bottom-right corner (what the lightbox opens)
 #   thumbs/         web-sized copies of the signed photos (what the page shows)
+#   index.html      journal entries regenerated from journal.txt (new photos get a stub)
 #   signature.png   white-on-transparent version of your signature for the pages
 #   favicon.png     browser tab icon
 #
@@ -66,7 +67,14 @@ for f in *.jpg *.jpeg; do
   echo "done: $f"
 done
 
-# --- 3. share the mark + favicon with the homepage repo, if it's next door ---
+# --- 3. add / refresh the journal entries on the page (from journal.txt) ---
+if command -v python3 >/dev/null 2>&1; then
+  python3 build-journal.py
+else
+  echo "python3 not found, so index.html wasn't updated. Install it with: sudo apt install python3"
+fi
+
+# --- 4. share the mark + favicon with the homepage repo, if it's next door ---
 HOMEDOCS="../materials-2025"
 if [ -d "$HOMEDOCS" ]; then
   cp signature.png favicon.png "$HOMEDOCS/"
